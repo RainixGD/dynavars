@@ -54,5 +54,10 @@ namespace dynavar{
         if (!self) throw std::runtime_error("Var is empty");
         return self->get();
     }
+
+    const T& get() const {
+        if (!self) throw std::runtime_error("Var is empty");
+        return self->get();
+    }
   };
 }
