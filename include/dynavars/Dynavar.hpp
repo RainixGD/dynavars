@@ -37,10 +37,13 @@ namespace dynavar{
 
     Var() = default;
 
-    Var(const Var& other) : self(other.self->clone()){}
+    Var(const Var& other) {
+        if (other.self)
+            self = other.self->clone();
+    }
     Var& operator=(const Var& other){
       if (this != &other)
-        self = other.self->clone();
+        self = other.self ? other.self->clone() : nullptr;
       return *this;
     }
 
