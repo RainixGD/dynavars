@@ -35,6 +35,8 @@ namespace dynavar{
       static_assert(std::is_base_of_v<VarInstance, U>, "Type must derive from VarInstance");
     }
 
+    Var() = default;
+
     Var(const Var& other) : self(other.self->clone()){}
     Var& operator=(const Var& other){
       if (this != &other)
@@ -45,6 +47,9 @@ namespace dynavar{
     Var(Var&&) noexcept = default;
     Var& operator=(Var&&) noexcept = default;
 
-    T get() { return self->get(); }
+    T get() {
+        if (!self) throw std::runtime_error("Var is empty");
+        return self->get();
+    }
   };
 }
