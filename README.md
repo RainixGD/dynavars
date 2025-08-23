@@ -43,7 +43,7 @@ Represents an immutable constant value.
 #include <dynavars/Const.hpp>
 
 auto constant = dynavar::Const<int>(5);
-std::cout << constant.get() << std::endl; // 5
+std::cout << constant.get() << std::endl; // 5, 5, 5 ...
 ```
 
 ---
@@ -55,21 +55,35 @@ A counter that increments by a step.
 ```cpp
 #include <dynavars/Counter.hpp>
 
-auto counter = dynavar::Counter<int>(0, 2);
-std::cout << counter.get() << std::endl; // 0, 2, 4 ...
+auto counter = dynavar::Counter<int>();
+std::cout << counter.get() << std::endl; // 0, 1, 2 ...
+```
+
+```cpp
+#include <dynavars/Counter.hpp>
+
+auto counter = dynavar::Counter<int>(4, 2);
+std::cout << counter.get() << std::endl; // 4, 6, 8 ...
 ```
 
 ---
 
 ## Once
 
-Returns a value once, then zero
+Returns a value once, then zerovalue
 
 ```cpp
 #include <dynavars/Once.hpp>
 
-auto once = dynavar::Once();
-std::cout << once.get() << std::endl;
+auto once = dynavar::Once<bool>();
+std::cout << once.get() << std::endl; // true, false, false ...
+```
+
+```cpp
+#include <dynavars/Once.hpp>
+
+auto once = dynavar::Once<std::string>("yes", "no");
+std::cout << once.get() << std::endl; // "yes", "no", "no" ...
 ```
 
 ---
