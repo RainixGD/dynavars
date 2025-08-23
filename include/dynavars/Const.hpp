@@ -8,7 +8,13 @@ namespace dynavar{
   public:
     Const() : m_Value(0){}
     Const(T value) : m_Value(value){}
-    T get() {
+
+    Const(const Const&) = default;
+    Const(Const&&) = default;
+    Const& operator=(const Const&) = default;
+    Const& operator=(Const&&) = default;
+
+    T get() const {
       return m_Value;
     }
   private:

@@ -15,3 +15,11 @@
       (void)handler; \
     } while(0)
 #endif
+
+#define DV_FATAL(cond, msg) \
+    do { \
+        if (!(cond)) { \
+          std::cerr << "Fatal error: " << msg << " (" << __FILE__ << ":" << __LINE__ << ")\n"; \
+          assert(cond); \
+        } \
+    } while(0)

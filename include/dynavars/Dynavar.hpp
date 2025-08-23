@@ -14,7 +14,7 @@ namespace dynavar{
   class Var{
     struct Concept{
       virtual ~Concept() = default;
-      virtual T get() = 0;
+      virtual T get() = 0;//TODO make get() const
       virtual std::unique_ptr<Concept> clone() const = 0;
     };
 
@@ -30,10 +30,11 @@ namespace dynavar{
 
     std::unique_ptr<Concept> self;
   public:
-    template<typename U>
-    Var(U u) : self(std::make_unique<Model<U>>(std::move(u))){
-      static_assert(std::is_base_of_v<VarInstance, U>, "Type must derive from VarInstance");
-    }
+    template<typename U,
+            typename = std::enable_if_t<
+                std::is_base_of_v<VarInstance, std::decay_t<U>> &&
+                !std::is_same_v<std::decay_t<U>, Var>>>
+    Var(U&& u) : self(std::make_unique<Model<std::decay_t<U>>>(std::forward<U>(u))) {}
 
     Var() = default;
 
