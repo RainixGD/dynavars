@@ -95,8 +95,22 @@ Generates random numbers in a range.
 ```cpp
 #include <dynavars/Random.hpp>
 
+auto random = dynavar::Random<bool>();
+std::cout << random.get() << std::endl; // true or false (random)
+```
+
+```cpp
+#include <dynavars/Random.hpp>
+
 auto random = dynavar::Random<int>(5, 10);
-std::cout << random.get() << std::endl;
+std::cout << random.get() << std::endl; // random in range [5, 10] (both included)
+```
+
+```cpp
+#include <dynavars/Random.hpp>
+
+auto random = dynavar::Random<float>(1.f, 2.f);
+std::cout << random.get() << std::endl; // random in range [1.f, 2.f] (both included)
 ```
 
 ---

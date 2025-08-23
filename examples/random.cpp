@@ -1,36 +1,65 @@
 #include <iostream>
+//#define NDEBUG
 #include <dynavars/Random.hpp>
+
+//#define MIN_GREATER_THAN_MAX_TEST
 
 int main(){
   {
+    auto random = dynavar::Random<bool>();
+
+    std::cout << "=== Random<bool> ===" << std::endl;
+    for (int i = 0; i < 5; i++){
+      std::cout << random.get() << std::endl;
+    }
+  }
+
+  {
     auto random = dynavar::Random<int>();
 
-    std::cout << "=== Default Random Begin ===" << std::endl;
+    std::cout << "=== Default Random<int> ===" << std::endl;
     for (int i = 0; i < 5; i++){
       std::cout << random.get() << std::endl;
     }
-    std::cout << "=== Default Random End ===" << std::endl;
   }
 
   {
-    auto random = dynavar::Random<int>(5, 10);
+    auto random = dynavar::Random<float>();
 
-    std::cout << "=== Int Random Begin ===" << std::endl;
+    std::cout << "=== Default Random<float> ===" << std::endl;
     for (int i = 0; i < 5; i++){
       std::cout << random.get() << std::endl;
     }
-    std::cout << "=== Int Random End ===" << std::endl;
   }
 
   {
-    auto random = dynavar::Random<float>(0.f, 1.f);
+    auto random = dynavar::Random<int>(2, 5);
 
-    std::cout << "=== Float Random Begin ===" << std::endl;
+    std::cout << "=== Random<int>([min, max]) ===" << std::endl;
     for (int i = 0; i < 5; i++){
       std::cout << random.get() << std::endl;
     }
-    std::cout << "=== Float Random End ===" << std::endl;
   }
+
+  {
+    auto random = dynavar::Random<float>(1.4, 1.8);
+
+    std::cout << "=== Random<float>([min, max]) ===" << std::endl;
+    for (int i = 0; i < 5; i++){
+      std::cout << random.get() << std::endl;
+    }
+  }
+
+#ifdef MIN_GREATER_THAN_MAX_TEST 
+  {
+    auto random = dynavar::Random<int>(3, 2);
+
+    std::cout << "=== Random<float>([max, min]) ===" << std::endl;
+    for (int i = 0; i < 5; i++){
+      std::cout << random.get() << std::endl;
+    }
+  }
+#endif
 
   return 0;
 }
